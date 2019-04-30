@@ -1,6 +1,6 @@
 What follows is a list of CSS selectors currently supported in latest NWSAPI version.
 
-The list has been built upon current "W3C Selectors Level 3":http://www.w3.org/TR/css3-selectors/, but differs in that it contains some deprecated specification that we needed to temporarily maintain.
+The list has been built upon current [W3C Selectors Level 4](https://www.w3.org/TR/selectors-4/).
 
 Text and/or character selectors (content) have no meanings for applications, they don't work on element nodes but on text nodes, which do not provide an event interface.
 
