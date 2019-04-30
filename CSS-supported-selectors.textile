@@ -92,13 +92,6 @@ table{ border: 1px solid black; width: 100% }.
 |{ width: 80px }. E:read-only | an UI element E whose "readOnly" property is set to true |
 |{ width: 80px }. E:read-write | an UI element E whose "readOnly" property is set to false |
 
-h3. Legacy support (optional external add-on)
-
-table{ border: 1px solid black; width: 100% }.
-|{ width: 80px }. E[foo!="bar"] | an E element whose "foo" attribute value is not exactly equal to "bar" |
-|{ width: 80px }. E:selected | an UI element E whose "selected" property is set to true (option) |
-|{ width: 80px }. E:contains() | an E element whose textual contents contain the given substring |
-
 h3. Content pseudo-element selectors (not supported)
 
 table{ border: 1px solid black; width: 100% }.
