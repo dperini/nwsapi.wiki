@@ -16,6 +16,12 @@ table{ border: 1px solid black; width: 100% }.
 |{ width: 80px }. E#fooId | an E element with ID equal to "fooId" |
 |{ width: 80px }. E.fooClass | an E element with CLASS equal to "fooClass" |
 
+h3. Logical combination pseudo-classes selectors
+
+table{ border: 1px solid black; width: 100% }.
+|{ width: 80px }. E:is(s1, s2, ...) | an E element that matches compound selector s1 and/or compound selector s2 (Matches Any) |
+|{ width: 80px }. E:not(s1, s2, ...) | an E element that doesn't match either compound selector s1 or compound selector s2 (Matches None) |
+
 h3. Combinators selectors (child and siblings)
 
 table{ border: 1px solid black; width: 100% }.
@@ -50,11 +56,6 @@ table{ border: 1px solid black; width: 100% }.
 |{ width: 128px }. E:first-of-type | an E element, first sibling of its type |
 |{ width: 128px }. E:last-of-type | an E element, last sibling of its type |
 |{ width: 128px }. E:only-of-type | an E element, only sibling of its type |
-
-h3. Negation pseudo-classes selector
-
-table{ border: 1px solid black; width: 100% }.
-|{ width: 80px }. E:not(s) | an E element that does not match simple selector s |
 
 h3. Hyper-link, Target and Language pseudo-classes selectors
 
