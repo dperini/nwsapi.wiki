@@ -7,29 +7,29 @@ Text and/or character selectors (content) have no meanings for applications, the
 h3. Universal selector
 
 table{ border: 1px solid black; width: 100% }.
-|{ width: 80px }. &#42; (asterisk) | any Element |
+| &#42; (asterisk) | any Element |
 
 h3. Tag, Id and Class selectors
 
 table{ border: 1px solid black; width: 100% }.
-|{ width: 80px }. E | an Element of type E |
-|{ width: 80px }. E#fooId | an E element with ID equal to "fooId" |
-|{ width: 80px }. E.fooClass | an E element with CLASS equal to "fooClass" |
+| E | an Element of type E |
+| E#fooId | an E element with ID equal to "fooId" |
+| E.fooClass | an E element with CLASS equal to "fooClass" |
 
 h3. Logical combination pseudo-classes selectors
 
 table{ border: 1px solid black; width: 100% }.
-|{ width: 80px }. E:is(s1, s2, ...) | an E element matching selectors s1 and/or s2 (Matches-Any) |
-|{ width: 80px }. E:not(s1, s2, ...) | an E element not matching selectors s1 or s2 (Matches-None) |
+| E:is(s1, s2, ...) | an E element matching selectors s1 and/or s2 (Matches-Any) |
+| E:not(s1, s2, ...) | an E element not matching selectors s1 or s2 (Matches-None) |
 NOTE: the :is() pseudo-class is still named :matches() in most browsers implementation.
 
 h3. Combinators selectors (child and siblings)
 
 table{ border: 1px solid black; width: 100% }.
-|{ width: 80px }. E F | an F element descendant child of an E element |
-|{ width: 80px }. E > F | an F element direct child of an E element |
-|{ width: 80px }. E + F | an F element immediately preceded by an E element |
-|{ width: 80px }. E ~ F | an F element preceded by an E element |
+| E F | an F element descendant child of an E element |
+| E > F | an F element direct child of an E element |
+| E + F | an F element immediately preceded by an E element |
+| E ~ F | an F element preceded by an E element |
 
 h3. Attribute selectors
 
@@ -47,33 +47,35 @@ table{ border: 1px solid black; width: 100% }.
 h3. Structural pseudo-classes selectors
 
 table{ border: 1px solid black; width: 100% }.
-|{ width: 128px }. E:root | an E element, root of the document |
-|{ width: 128px }. E:empty | an E element that has no children (including text nodes) |
-|{ width: 128px }. E:nth-child(n) | an E element, the n-th child of its parent |
-|{ width: 128px }. E:nth-of-type(n) | an E element, the n-th sibling of its type |
-|{ width: 128px }. E:nth-last-child(n) | an E element, the n-th child of its parent, counting from the last one |
-|{ width: 128px }. E:nth-last-of-type(n) | an E element, the n-th sibling of its type, counting from the last one |
-|{ width: 128px }. E:first-child | an E element, first child of its parent |
-|{ width: 128px }. E:last-child | an E element, last child of its parent |
-|{ width: 128px }. E:only-child | an E element, only child of its parent |
-|{ width: 128px }. E:first-of-type | an E element, first sibling of its type |
-|{ width: 128px }. E:last-of-type | an E element, last sibling of its type |
-|{ width: 128px }. E:only-of-type | an E element, only sibling of its type |
+| E:root | an E element, root of the document |
+| E:empty | an E element that has no children (including text nodes) |
+| E:nth-child(n) | an E element, the n-th child of its parent |
+| E:nth-of-type(n) | an E element, the n-th sibling of its type |
+| E:nth-last-child(n) | an E element, the n-th child of its parent, counting from the last one |
+| E:nth-last-of-type(n) | an E element, the n-th sibling of its type, counting from the last one |
+| E:first-child | an E element, first child of its parent |
+| E:last-child | an E element, last child of its parent |
+| E:only-child | an E element, only child of its parent |
+| E:first-of-type | an E element, first sibling of its type |
+| E:last-of-type | an E element, last sibling of its type |
+| E:only-of-type | an E element, only sibling of its type |
 
 h3. Hyper-link, Target and Language pseudo-classes selectors
 
 table{ border: 1px solid black; width: 100% }.
-|{ width: 80px }. E:link | an E element being the source anchor of an hyper-link never visited |
-|{ width: 80px }. E:visited | an E element being the source anchor of an hyper-link already visited |
-|{ width: 80px }. E:target | an E element being the target of the referring URI |
-|{ width: 80px }. E:lang(it) | an E element having content in language "it" |
+| E:link | an E element being the source anchor of an hyper-link never visited |
+| E:visited | an E element being the source anchor of an hyper-link already visited |
+| E:target | an E element being the target of the referring URI |
+| E:lang(it) | an E element having content in language "it" |
 
 h3. User action pseudo-classes selectors
 
 table{ border: 1px solid black; width: 100% }.
-|{ width: 80px }. E:active | an E element during certain user actions |
-|{ width: 80px }. E:hover | an E element during a mouse over action |
-|{ width: 80px }. E:focus | an E element being the focus of the document |
+| E:active | an E element during certain user actions |
+| E:hover | an E element during a mouse over action |
+| E:focus | an E element being the focus of the document |
+| E:focus-within | an E element that has user input focus or contains an element that has input focus |
+| E:focus-visible | an E element that has user input focus, and the UA has determined that a focus ring or other indicator should be drawn for that element  |
 
 h3. UI element state pseudo-classes selectors
 
