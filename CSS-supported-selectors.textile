@@ -19,8 +19,9 @@ table{ border: 1px solid black; width: 100% }.
 h3. Logical combination pseudo-classes selectors
 
 table{ border: 1px solid black; width: 100% }.
-|{ width: 80px }. E:is(s1, s2, ...) | an E element that matches compound selector s1 and/or compound selector s2 (Matches Any) |
-|{ width: 80px }. E:not(s1, s2, ...) | an E element that doesn't match either compound selector s1 or compound selector s2 (Matches None) |
+|{ width: 80px }. E:is(s1, s2, ...) | an E element matching selectors s1 and/or s2 (Matches-Any) |
+|{ width: 80px }. E:not(s1, s2, ...) | an E element not matching selectors s1 or s2 (Matches-None) |
+NOTE: the :is() pseudo-class is still named :matches() in most browsers implementation.
 
 h3. Combinators selectors (child and siblings)
 
