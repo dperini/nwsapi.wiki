@@ -86,19 +86,19 @@ table{ border: 1px solid black; width: 100% }.
 h3. Input pseudo-classes selectors
 
 table{ border: 1px solid black; width: 100% }.
-| E:enabled | an UI element E whose "disabled" property is set to false |
-| E:disabled | an UI element E whose "disabled" property is set to true |
-| E:indeterminate | an UI element E whose "indeterminate" property is set to true |
-| E:default | a user interface element E that is the default item in a group of related choices |
-| E:checked | a user interface element E that is checked/selected (for instance a radio-button or checkbox) |
-| E:optional | an UI element E whose "required" property is set to false |
-| E:required | an UI element E whose "required" property is set to true |
-| E:invalid | an UI element E with constraint validation that do not satisfy its constraints |
-| E:valid | an UI element E with constraint validation that satisfy its constraints |
-| E:in-range | an UI element E with constraint validation not suffering for overflow or underflow |
-| E:out-of-range | an UI element E with constraint validation suffering for overflow or underflow |
-| E:read-only | an UI element E whose "readOnly" property is set to true |
-| E:read-write | an UI element E whose "readOnly" property is set to false |
+| E:enabled | a user interface element E that is enabled |
+| E:disabled | a user interface element E that is disabled |
+| E:indeterminate | a user interface element E that is in an indeterminate state |
+| E:default | a user interface element E that is the default item in a group |
+| E:checked | a user interface element E that is checked or selected (radio or checkbox) |
+| E:optional | a user-input element E that does not require input  |
+| E:required | a user-input element E that requires input |
+| E:invalid | a user-input element E that does not meets its data validity semantics |
+| E:valid | a user-input element E that meets its data validity semantics |
+| E:in-range | a user-input element E whose value is in-range |
+| E:out-of-range | a user-input element E whose value is out-of-range  |
+| E:read-only | a user interface element E that is not user alterable  |
+| E:read-write | a user interface element E that is user alterable |
 
 h3. Content pseudo-element selectors (not supported)
 
