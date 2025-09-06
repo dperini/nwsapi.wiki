@@ -67,7 +67,9 @@ table{ border: 1px solid black; width: 100% }.
 h3. Location pseudo-classes selectors
 
 table{ border: 1px solid black; width: 100% }.
+| E:any-link | an E element being the source anchor of an hyper-link never visited |
 | E:link | an E element being the source anchor of an hyper-link never visited |
+| E:local-link | an E element being the source anchor of an hyper-link never visited |
 | E:visited | an E element being the source anchor of an hyper-link already visited |
 | E:target | an E element being the target of the referring URI |
 | E:scope | an E element being a designated reference element |
@@ -87,8 +89,18 @@ table{ border: 1px solid black; width: 100% }.
 | E:focus-within | an E element that has user input focus or contains an element that has input focus |
 | E:focus-visible | an E element that has user input focus, and the UA has determined that a focus ring or other indicator should be drawn for that element  |
 
-h3. Input pseudo-classes selectors
+h3. Multimedia state pseudo-classes selectors
 
+:playing
+:paused
+:seeking
+:buffering
+:stalled
+:muted
+:volume-locked
+
+
+h3. Input pseudo-classes selectors
 table{ border: 1px solid black; width: 100% }.
 | E:enabled | a user interface element E that is enabled |
 | E:disabled | a user interface element E that is disabled |
