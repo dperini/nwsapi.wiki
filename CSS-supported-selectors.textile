@@ -16,12 +16,16 @@ table{ border: 1px solid black; width: 100% }.
 | E#fooId | an E element with ID equal to "fooId" |
 | E.fooClass | an E element with CLASS equal to "fooClass" |
 
-h3. Logical combination pseudo-classes selectors
+h3. Logical and relational h3. combination pseudo-classes selectors
 
 table{ border: 1px solid black; width: 100% }.
-| E:is(s1, s2, ...) | an E element matching selectors s1 and/or s2 (Matches-Any) |
+| E:is(s1, s2, ...) | an E element matching selectors s1 and/or s2 (Matches-Any + forgiving) |
 | E:not(s1, s2, ...) | an E element not matching selectors s1 or s2 (Matches-None) |
-NOTE: the :is() pseudo-class is still named :matches() in most browsers implementation.
+| E:has(s1, s2, ...) | an E Element matching relational selectors s1 or s2 (no nesting) |
+| E:where(s1, s2, ...) | an E Element matching selectors s1, s2 (Matches-Any + forgiving) |
+| E:matches(s1, s2, ...) | an E Element matching selectors s1, s2 (Matches-Any) |
+
+NOTE: the :is() pseudo-class is still named :matches() in most browsers implementations |
 
 h3. Combinators selectors (child and siblings)
 
