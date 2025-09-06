@@ -18,10 +18,10 @@ table{ border: 1px solid black; width: 100% }.
 
 h3. Logical and relational combination pseudo-classes selectors
 
-table{ border: 1px solid black; width: 100% }.
-| E:is(s1, s2, ...) | an E element matching selectors s1 or s2 (Matches-Any + Forgiving) |
-| E:not(s1, s2, ...) | an E element not matching selectors s1 or s2 (Matches-None) |
-| E:has(s1, s2, ...) | an E Element matching relational selectors s1 or s2 (No Nesting) |
+table{ border: 1px solid black; width: 100% }
+| E:is(s1, s2, ...) | an E element matching selectors s1, s2 (Matches-Any + Forgiving) |
+| E:not(s1, s2, ...) | an E element not matching selectors s1, s2 (Matches-None) |
+| E:has(s1, s2, ...) | an E Element matching relational selectors s1, s2 (No Nesting) |
 | E:where(s1, s2, ...) | an E Element matching selectors s1, s2 (Matches-Any + Specificity) |
 | E:matches(s1, s2, ...) | an E Element matching selectors s1, s2 (Matches-Any) |
 
