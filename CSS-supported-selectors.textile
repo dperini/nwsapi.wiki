@@ -93,7 +93,7 @@ h3. Multimedia state pseudo-classes selectors
 
 
 table{ border: 1px solid black; width: 100% }.
-| &#42; (asterisk) | any Element |
+| &#42; (name) | avalue |
 :playing
 :paused
 :seeking
