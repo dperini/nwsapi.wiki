@@ -102,6 +102,7 @@ table{ border: 1px solid black; width: 100% }.
 :volume-locked
 
 h3. Input pseudo-classes selectors
+
 table{ border: 1px solid black; width: 100% }.
 | E:enabled | a user interface element E that is enabled |
 | E:disabled | a user interface element E that is disabled |
