@@ -16,17 +16,6 @@ table{ border: 1px solid black; width: 100% }.
 | E#fooId | an E element with ID equal to "fooId" |
 | E.fooClass | an E element with CLASS equal to "fooClass" |
 
-h3. Logical and relational combination pseudo-classes selectors
-
-table{ border: 1px solid black; width: 100% }
-| E:is(s1, s2, ...) | an E element matching selectors s1, s2 (Matches-Any + Forgiving) |
-| E:not(s1, s2, ...) | an E element not matching selectors s1, s2 (Matches-None) |
-| E:has(s1, s2, ...) | an E Element matching relational selectors s1, s2 (No Nesting) |
-| E:where(s1, s2, ...) | an E Element matching selectors s1, s2 (Matches-Any + Specificity) |
-| E:matches(s1, s2, ...) | an E Element matching selectors s1, s2 (Matches-Any) |
-
-NOTE: the :is() and :where() pseudo-classes are still named :matches() in most implementations |
-
 h3. Combinators selectors (child and siblings)
 
 table{ border: 1px solid black; width: 100% }.
@@ -80,6 +69,17 @@ table{ border: 1px solid black; width: 100% }.
 | E:dir(ltr) | an element of type E with left-to-right directionality |
 | E:lang(it) | an element of type E tagged as being written in Italian |
 
+h3. Logical and relational combination pseudo-classes selectors
+
+table{ border: 1px solid black; width: 100% }.
+| E:is(s1, s2, ...) | an E element matching selectors s1, s2 (Matches-Any + Forgiving) |
+| E:not(s1, s2, ...) | an E element not matching selectors s1, s2 (Matches-None) |
+| E:has(s1, s2, ...) | an E Element matching relational selectors s1, s2 (No Nesting) |
+| E:where(s1, s2, ...) | an E Element matching selectors s1, s2 (Matches-Any + Specificity) |
+| E:matches(s1, s2, ...) | an E Element matching selectors s1, s2 (Matches-Any) |
+
+NOTE: the :is() and :where() pseudo-classes are still named :matches() in most implementations |
+
 h3. User action pseudo-classes selectors
 
 table{ border: 1px solid black; width: 100% }.
@@ -91,7 +91,6 @@ table{ border: 1px solid black; width: 100% }.
 
 h3. Multimedia state pseudo-classes selectors
 
-
 table{ border: 1px solid black; width: 100% }.
 | &#42; (name) | avalue |
 :playing
@@ -101,7 +100,6 @@ table{ border: 1px solid black; width: 100% }.
 :stalled
 :muted
 :volume-locked
-
 
 h3. Input pseudo-classes selectors
 table{ border: 1px solid black; width: 100% }.
