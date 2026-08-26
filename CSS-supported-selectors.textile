@@ -2,7 +2,7 @@ What follows is a list of CSS selectors currently supported in latest NWSAPI ver
 
 The list has been built upon current "W3C Selectors Level 4":https://www.w3.org/TR/selectors-4/ though it is still a work in progress.
 
-Text and/or character selectors (content) have no meanings for applications, they don't work on element nodes but on text nodes, which do not provide an event interface needed for selections.
+Text and/or character selectors (content) have no meanings for applications, they don't work on element nodes but on text nodes, which do not provide an even|t interface needed for selections.
 
 h3. Universal selector
 
@@ -89,17 +89,26 @@ table{ border: 1px solid black; width: 100% }.
 | E:focus-within | an E element that has user input focus or contains an element that has input focus |
 | E:focus-visible | an E element that has user input focus, and the UA has determined that a focus ring or other indicator should be drawn for that element  |
 
-h3. Multimedia state pseudo-classes selectors
+h3. Resource State pseudo-classes
+
+h4. Media Playing State pseudo-classes
 
 table{ border: 1px solid black; width: 100% }.
-| &#42; (name) | avalue |
-:playing
-:paused
-:seeking
-:buffering
-:stalled
-:muted
-:volume-locked
+| E:playing | an E element that can be set to a playing state |
+| E:paused | an E element that can be set to a paused state |
+| E:seeking | an E element that accept being positioning at certain time |
+
+h4. Media Loading State pseudo-classes
+
+table{ border: 1px solid black; width: 100% }.
+| E:buffering |  |
+| E:stalled |  |
+
+h4. Sound State 
+
+table{ border: 1px solid black; width: 100% }.
+| E:muted |
+| E:volume-locked |
 
 h3. Input pseudo-classes selectors
 
