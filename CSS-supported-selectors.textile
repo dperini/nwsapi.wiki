@@ -112,7 +112,7 @@ table{ border: 1px solid black; width: 100% }.
 
 h3. Input pseudo-classes
 
-table{ border: 2px solid #00ff00; width: 100% }.
+table{ border: 1px solid black; width: 100% }.
 | E:enabled | a user interface element E that is enabled |
 | E:disabled | a user interface element E that is disabled |
 | E:indeterminate | a user interface element E that is in an indeterminate state |
@@ -129,7 +129,7 @@ table{ border: 2px solid #00ff00; width: 100% }.
 
 h3. Content pseudo-elements (not supported)
 
-table{ border: 4px solid #ff0000; width: 100% }.
+table{ border: 1px solid black; width: 100% }.
 | E::after | generated content after an E element |
 | E::before | generated content before an E element |
 | E::selection | portion of a document highlighted by the user |
