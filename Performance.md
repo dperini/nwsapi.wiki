@@ -36,7 +36,8 @@ Four early class queries took 24–45% less time than the build before the cold 
 See the [warm-cache follow-up](https://github.com/dperini/nwsapi/blob/master/docs/performance.md#warm-candidate-cache-follow-up).
 
 The compiler also saves first-match plans and limits sibling counting to the direction needed for a single-element check.
-The [compiler guide](https://github.com/dperini/nwsapi/blob/master/docs/performance.md#run-the-tools) explains how to inspect generated functions with `bin/nwsapi compile`.
+Install the optional `jsdom` peer dependency to use the compiler command.
+The [compiler guide](https://github.com/dperini/nwsapi/blob/master/docs/performance.md#run-the-tools) explains how to inspect generated functions with `nwsapi compile`.
 
 ## All-results queries
 
