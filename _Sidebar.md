@@ -1,0 +1,7 @@
+- [Home](Home)
+- [Performance](Performance)
+- [CSS supported selectors](CSS-supported-selectors)
+- [Features and compliance](Features-and-compliance)
+- [API reference](https://github.com/dperini/nwsapi/blob/master/docs/api.md)
+- [Installation](https://github.com/dperini/nwsapi#install)
+- [Contributing and tests](https://github.com/dperini/nwsapi/blob/master/docs/upstream.md)
