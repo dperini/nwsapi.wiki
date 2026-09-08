@@ -40,7 +40,7 @@ The `of <selector-list>` argument to `:nth-child()` and `:nth-last-child()` is n
 | `:has(...)`               | Relative selector arguments anchored to the subject, including child and sibling relationships.                 |
 | `:matches(...)`           | Compatibility alias; prefer `:is()`.                                                                            |
 
-`:where()` has zero specificity in CSS, although selection itself returns elements rather than specificity values. The optional jsdom adapter uses `css-tree` for stylesheet integration. The current engine accepts some nonstandard forms, including nested `:has()`; acceptance does not establish standards compliance.
+`:where()` has zero specificity in CSS, although selection itself returns elements rather than specificity values. The optional jsdom adapter uses `css-tree` for stylesheet integration. Nested `:has()` and pseudo-elements inside `:has()` are rejected. Invalid alternatives inside forgiving `:is()` and `:where()` lists are discarded individually, with Chromium agreement coverage.
 
 ## Links, language, and definition
 

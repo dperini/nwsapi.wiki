@@ -19,7 +19,7 @@ Use the [generated API reference](https://github.com/dperini/nwsapi/blob/master/
 
 ## Performance and caching
 
-Selectors compile into reusable JavaScript resolvers. Bounded caches retain compiled code and query plans, not matched-element result arrays. Queries read the current DOM. The engine does not rely on mutation events to invalidate a result cache.
+Selectors compile into reusable JavaScript resolvers. Bounded caches retain compiled code and query plans, not matched-element result arrays. Queries read the current DOM. Large native tag/class collections can reuse candidate snapshots, with synchronous `MutationObserver.takeRecords()` invalidation on child-list or class changes. Returned arrays are fresh. Simple tag/class queries reuse cached memberships; compound predicates and relationships still run on every query. Hosts without these APIs and legacy mode use direct collection copies. See the [snapshot design and tradeoffs](https://github.com/dperini/nwsapi/blob/master/docs/common-query-fast-paths.md#native-collection-snapshots).
 
 Common paths use direct ID, class, and tag lookups; selective traversal; inline logical predicates; and shared positional work within a query. Routing hints may choose between equivalent execution paths and are periodically rechecked. Legacy handling stays behind a configuration flag so modern paths can use direct host reads.
 
