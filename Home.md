@@ -6,9 +6,9 @@ NWSAPI builds on [NWMATCHER](https://github.com/dperini/nwmatcher) with Selector
 
 ## Performance
 
-The current **2.3.0-prerelease** records **4.5–8.4× faster first matches** for four common class/tag queries against jsdom's default dom-selector engine. The all-results suite records **32 of 36 lower medians**, with 16 queries at least 2× faster.
+The current **2.3.0-prerelease** records **1.7–8.9× faster first matches** across 12 nonempty component queries against jsdom's default dom-selector engine. The all-results suite records **31 of 36 lower medians**, with 16 queries at least 2× faster.
 
-These are warm-query results on specific fixtures, using Node.js 26.5.0, jsdom 30.0.1, and dom-selector 8.3.2. NWSAPI is called directly; jsdom's public methods include integration overhead. Some margins are near noise and four all-results cases remain slower. See [Performance](Performance) for the workload, raw results, and limits.
+These are warm-query results on specific fixtures, using Node.js 26.5.0, jsdom 30.0.1, and dom-selector 8.3.2. NWSAPI is called directly; jsdom's public methods include integration overhead. Some margins are near noise and five all-results cases remain slower. See [Performance](Performance) for the workload, raw results, and limits.
 
 ## Documentation
 
