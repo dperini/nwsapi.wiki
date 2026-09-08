@@ -55,6 +55,10 @@ pnpm run test:wpt
 pnpm run check
 ```
 
+The type check covers the engine, adapters, CLI, scripts, and tests with strict TypeScript settings.
+It checks nullable DOM results, missing array entries, and optional properties.
+NWSAPI keeps its own configuration and scripts.
+
 See [test setup and known failures](https://github.com/dperini/nwsapi/blob/master/docs/upstream.md). The selected WPT expectations file is empty; passing this suite is not a blanket standards-compliance claim. Unit tests have a 10,000 ms wall-clock budget, integration tests 60,000 ms, and WPT 600,000 ms.
 
 All four aggregate coverage metrics exceed 95%, with a separate 100% assertion for the CLI executable. The expanded HTML selector tests cover form states and directionality; regressions also cover static NodeList behavior, compiler extensions, and legacy hosts. See [test budgets and coverage](https://github.com/dperini/nwsapi/blob/master/docs/testing.md).
