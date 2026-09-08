@@ -6,7 +6,7 @@ Earlier measurements of **2.3.0-prerelease** source recorded **36 of 36 lower al
 
 The README chart shows a new measurement of both query states. Warm queries repeat a selector. Cold queries run a selector first on a fresh document. Both stacked engine lines use the same logarithmic time scale. A gradient connects each warm marker to its cold marker. Further left means faster. A comparison summary appears below each pair. SVG tooltips contain the exact timings.
 
-NWSAPI was 1.9–8.2× faster for warm queries in this run. Four cold queries were slower: `.card`, `button.primary`, `input.input`, and `.card > button.primary`. Document creation and explicit NWSAPI factory setup are outside the timer. The first jsdom query includes its lazy setup.
+NWSAPI was 1.8–7.1× faster for warm queries in the latest run. All 12 cold medians were also lower. A bounded candidate prefix avoids a full class-collection scan for early matches. Mutation checks refresh the candidates before reuse. See the [cold-query study](https://github.com/dperini/nwsapi/blob/master/docs/performance.md#cold-first-match-class-queries) for the profile evidence. Document creation and explicit NWSAPI factory setup are outside the timer. The first jsdom query includes its lazy setup.
 
 See the [measurement method and commands](https://github.com/dperini/nwsapi/blob/master/docs/benchmarks.md#warm-and-cold-queries) and [raw samples](https://github.com/dperini/nwsapi/blob/master/assets/repo/bench/first-query-states.json).
 
