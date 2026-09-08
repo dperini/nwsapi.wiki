@@ -1,6 +1,6 @@
 # CSS supported selectors
 
-This page describes **current master (2.3.0-prerelease)**. Implemented syntax and observable behavior are distinct: some states depend on browser capabilities, and the engine has known conformance gaps. See [Features and compliance](Features-and-compliance) and the [WPT expectations](https://github.com/dperini/nwsapi/blob/master/test/repo/e2e/upstream/expectations.json).
+This page describes **current master (2.3.0-prerelease)**. Implemented syntax and observable behavior are distinct: some states depend on browser capabilities, and the engine has known conformance gaps. See [Features and compliance](Features-and-compliance) and the [WPT coverage audit](https://github.com/dperini/nwsapi/blob/master/docs/upstream.md).
 
 ## Element and attribute selectors
 
@@ -12,8 +12,8 @@ This page describes **current master (2.3.0-prerelease)**. Implemented syntax an
 | `[attr]`, `[attr="value"]`                              | Attribute presence and equality.                                                       |
 | `[attr^="value"]`, `[attr$="value"]`, `[attr*="value"]` | Prefix, suffix, and substring comparisons.                                             |
 | `[attr~="word"]`, `[attr\|="en"]`                       | CSS-whitespace token and exact-or-hyphen-prefix comparisons.                           |
-| `[attr="value" i]`                                      | Explicit case-insensitive matching. The `s` modifier is not implemented.               |
-| Namespace-qualified type and attribute forms            | Namespace handling is implemented, with edge cases tracked in WPT expectations.        |
+| `[attr="value" i]`                                      | Explicit case-insensitive matching; the `s` modifier forces case-sensitive matching.               |
+| Namespace-qualified type and attribute forms            | Namespace handling includes wildcard and empty namespace type forms; undeclared prefixes throw.        |
 
 Attribute case behavior also depends on the attribute and document type. Empty token values and missing attributes do not become matches merely through string conversion.
 
@@ -26,6 +26,8 @@ Attribute case behavior also depends on the attribute and document type. Empty t
 | `:first-of-type`, `:last-of-type`, `:only-of-type` | Position among siblings of the same type.            |
 | `:nth-child(An+B)`, `:nth-last-child(An+B)`        | Integer, `odd`, `even`, and formula forms.           |
 | `:nth-of-type(An+B)`, `:nth-last-of-type(An+B)`    | Formula forms within a sibling type.                 |
+
+`:heading` and `:heading(1, 2, ...)` implement the Selectors Level 5 heading forms for HTML heading elements, including prefixed HTML local names. Level lists accept signed integers; values outside 1–6 do not match HTML headings.
 
 The `of <selector-list>` argument to `:nth-child()` and `:nth-last-child()` is not implemented.
 
@@ -64,7 +66,7 @@ The `of <selector-list>` argument to `:nth-child()` and `:nth-last-child()` is n
 | `:checked`, `:indeterminate`, `:default`           | Control state exposed by the host.                                                                |
 | `:required`, `:optional`                           | Whether supported form controls require a value.                                                  |
 | `:valid`, `:invalid`, `:in-range`, `:out-of-range` | Uses host validation state; the engine does not supply a validation implementation.               |
-| `:placeholder-shown`                               | Implemented with a host-property/focus approximation; see known failures for browser differences. |
+| `:placeholder-shown`                               | Uses placeholder presence, supported input type, and empty value; focus alone does not hide a placeholder. |
 | `:autofill`, `:-webkit-autofill`                   | Requires native autofill state.                                                                   |
 
 ## Display, media, and timeline states

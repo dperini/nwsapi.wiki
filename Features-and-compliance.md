@@ -15,7 +15,7 @@ This page describes current master, labeled **2.3.0-prerelease**, rather than pr
 
 The callback is the **third** argument. Query contexts default to the factory document. Documents, elements, and document fragments are supported; queries can switch between documents. Element queries may match ancestor conditions outside the scoped element. Queries do not automatically cross shadow-tree boundaries.
 
-Use the [generated API reference](https://github.com/dperini/nwsapi/blob/master/docs/api.md) for full signatures, callback behavior, configuration, and extension APIs. `install()` and `uninstall()` can replace and restore native selector methods when the host provides the required prototypes.
+Use the [generated API reference](https://github.com/dperini/nwsapi/blob/master/docs/api.md) for full signatures, callback behavior, configuration, and extension APIs. `install()` and `uninstall()` can replace and restore native selector methods when the host provides the required prototypes. Installed `querySelectorAll()` returns static NodeList-compatible snapshots with indexing, iteration, `item()`, and `forEach()`. These snapshots are not native WebIDL-branded NodeLists; calling a native NodeList prototype method directly on one is unsupported. Direct `select()` returns arrays by default.
 
 ## Performance and caching
 
@@ -39,7 +39,7 @@ Legacy mode provides alternate attribute, collection, and traversal reads. It do
 
 ## Selector compliance
 
-NWSAPI implements the [listed selector forms](CSS-supported-selectors), including Selectors Level 4 features. This is not a claim of complete Selectors Level 4 conformance. Parsing, namespaces, and host-state behavior have known gaps recorded in the [WPT expectations](https://github.com/dperini/nwsapi/blob/master/test/repo/e2e/upstream/expectations.json).
+NWSAPI implements the [listed selector forms](CSS-supported-selectors), including Selectors Level 4 features. This is not a claim of complete Selectors Level 4 conformance. The selected WPT suite now passes all 5,286 subtests across 54 upstream and 17 local pages, with an empty expectations file, in both normal and minified builds. This is a selected manifest, not complete specification coverage.
 
 HTML, XML, SVG, case handling, escapes, scoped queries, mutations, and legacy hosts have regression coverage. Browser-owned states require a host capable of exposing them. For example, accepting `:modal` or `:stalled` does not create that state in a headless DOM. `:focus-visible` currently uses the observable focus fallback rather than reproducing browser keyboard-modality heuristics.
 
@@ -55,4 +55,4 @@ pnpm run test:upstream
 pnpm run check
 ```
 
-See [test setup and known failures](https://github.com/dperini/nwsapi/blob/master/docs/upstream.md). Known failures remain visible; passing the selected suite is not a blanket standards-compliance claim.
+See [test setup and known failures](https://github.com/dperini/nwsapi/blob/master/docs/upstream.md). The selected WPT expectations file is empty; passing this suite is not a blanket standards-compliance claim. Unit tests have a 10,000 ms wall-clock budget, integration tests 60,000 ms, and WPT 600,000 ms.
