@@ -6,7 +6,7 @@ Earlier measurements of **2.3.0-prerelease** source recorded **36 of 36 lower al
 
 The README chart shows a new measurement of both query states. Warm queries repeat a selector. Cold queries run a selector first on a fresh document. Both stacked engine lines use the same logarithmic time scale. A gradient connects each warm marker to its cold marker. Further left means faster. A comparison summary appears below each pair. SVG tooltips contain the exact timings.
 
-NWSAPI was 1.8–12.9× faster for warm queries in the latest run. All 12 cold medians were also lower. A bounded candidate prefix avoids a full class-collection scan for early matches. Mutation checks refresh the candidates before reuse. The [warm-cache follow-up](https://github.com/dperini/nwsapi/blob/master/docs/performance.md#warm-candidate-cache-follow-up) removes repeated document-property reads. Early class queries now take 24–45% less time than the build before the cold fix. See the [cold-query study](https://github.com/dperini/nwsapi/blob/master/docs/performance.md#cold-first-match-class-queries) for the profile evidence. Document creation and explicit NWSAPI factory setup are outside the timer. The first jsdom query includes its lazy setup.
+NWSAPI was 1.3–13.8× faster for cold queries and 1.8–12.9× faster for warm queries in the latest recorded run. A bounded candidate prefix avoids a full class-collection scan for early matches. Mutation checks refresh the candidates before reuse. The [warm-cache follow-up](https://github.com/dperini/nwsapi/blob/master/docs/performance.md#warm-candidate-cache-follow-up) removes repeated document-property reads. Early class queries now take 24–45% less time than the build before the cold fix. See the [cold-query study](https://github.com/dperini/nwsapi/blob/master/docs/performance.md#cold-first-match-class-queries) for the profile evidence. Document creation and explicit NWSAPI factory setup are outside the timer. The first jsdom query includes its lazy setup.
 
 See the [measurement method and commands](https://github.com/dperini/nwsapi/blob/master/docs/benchmarks.md#warm-and-cold-queries) and [raw samples](https://github.com/dperini/nwsapi/blob/master/assets/repo/bench/first-query-states.json).
 
@@ -32,6 +32,8 @@ Nine rounds of 1,000 calls per engine, after at least 100 ms warmup per selector
 Compiled first-match plans now cover complex selectors. Single-element positional checks count only in the needed direction. The [performance and compiler inspection guide](https://github.com/dperini/nwsapi/blob/master/docs/performance.md) records CPU profiles, generated-code analysis, rejected experiments, and reproduction commands.
 
 ## All-results queries
+
+The timing runners now use Mitata. Cold samples receive fresh state for each invocation, with setup outside the timer. Warm samples reuse the document. New result files record the Mitata version and all-results batch samples. The published measurements below predate this migration.
 
 The 36-selector suite uses component, documentation, and utility-class fixtures. It compares NWSAPI 2.2.27, current prerelease source, and `@asamuzakjp/dom-selector` 8.3.2 through jsdom 30.0.1. Chromium independently checks result identity and order before timing. The runner rotates engine order across nine rounds, using at least 100 calls and 50 ms per engine sample. It records every timing and actual call count, with correctness checks before and after warm execution.
 
