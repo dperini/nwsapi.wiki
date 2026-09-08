@@ -1,8 +1,16 @@
 # Performance
 
-Current **2.3.0-prerelease** source records **36 of 36 lower all-results medians**, with **32 at least 2× faster**, against dom-selector 8.3.2. It also records **1.6–8.2× faster first matches** across 12 nonempty component queries through jsdom.
+Earlier measurements of **2.3.0-prerelease** source recorded **36 of 36 lower all-results medians**, with **32 at least 2× faster**, against `@asamuzakjp/dom-selector` 8.3.2. They also recorded **1.6–8.2× faster first matches** across 12 nonempty component queries through jsdom.
 
-## First matches
+## Warm and cold first matches
+
+The README chart shows a new measurement of both query states. Warm queries repeat a selector. Cold queries run a selector first on a fresh document. Each column starts at zero and uses its own scale.
+
+NWSAPI was 1.9–8.2× faster for warm queries in this run. Four cold queries were slower: `.card`, `button.primary`, `input.input`, and `.card > button.primary`. Document creation and explicit NWSAPI factory setup are outside the timer. The first jsdom query includes its lazy setup.
+
+See the [measurement method and commands](https://github.com/dperini/nwsapi/blob/master/docs/benchmarks.md#warm-and-cold-queries) and [raw samples](https://github.com/dperini/nwsapi/blob/master/assets/repo/bench/first-query-states.json).
+
+## Earlier warm first-match measurements
 
 | Query | NWSAPI (µs) | jsdom default (µs) | Speedup |
 | --- | ---: | ---: | ---: |
@@ -21,11 +29,11 @@ Current **2.3.0-prerelease** source records **36 of 36 lower all-results medians
 
 Nine rounds of 1,000 calls per engine, after at least 100 ms warmup per selector, on the generated 300-card component fixture. NWSAPI calls `first()` directly; jsdom calls its public `querySelector()` method. [Raw first-match samples](https://github.com/dperini/nwsapi/blob/master/assets/repo/bench/first-match-results.json) include source hashes and two absent-match cases.
 
-Compiled first-match plans now cover complex selectors. Single-element positional checks count only in the needed direction. The [V8 analysis and compiler inspection guide](https://github.com/dperini/nwsapi/blob/master/docs/v8-performance.md) records CPU profiles, generated-code analysis, rejected experiments, and reproduction commands.
+Compiled first-match plans now cover complex selectors. Single-element positional checks count only in the needed direction. The [performance and compiler inspection guide](https://github.com/dperini/nwsapi/blob/master/docs/performance.md) records CPU profiles, generated-code analysis, rejected experiments, and reproduction commands.
 
 ## All-results queries
 
-The 36-selector suite uses component, documentation, and utility-class fixtures. It compares NWSAPI 2.2.27, current prerelease source, and dom-selector 8.3.2 through jsdom 30.0.1. Chromium independently checks result identity and order before timing. The runner rotates engine order across nine rounds, using at least 100 calls and 50 ms per engine sample. It records every timing and actual call count, with correctness checks before and after warm execution.
+The 36-selector suite uses component, documentation, and utility-class fixtures. It compares NWSAPI 2.2.27, current prerelease source, and `@asamuzakjp/dom-selector` 8.3.2 through jsdom 30.0.1. Chromium independently checks result identity and order before timing. The runner rotates engine order across nine rounds, using at least 100 calls and 50 ms per engine sample. It records every timing and actual call count, with correctness checks before and after warm execution.
 
 See the [comparison charts and commands](https://github.com/dperini/nwsapi/blob/master/docs/benchmarks.md) and [implementation notes](https://github.com/dperini/nwsapi/blob/master/docs/common-query-fast-paths.md).
 
