@@ -51,7 +51,7 @@ Use **Node.js 26** and **pnpm ≥ 12.3.4** for the repository tooling. Tests cov
 pnpm install
 pnpm test
 pnpm run test:browser
-pnpm run test:upstream
+pnpm run test:wpt
 pnpm run check
 ```
 
