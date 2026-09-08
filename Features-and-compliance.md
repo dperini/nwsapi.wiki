@@ -39,7 +39,7 @@ Legacy mode provides alternate attribute, collection, and traversal reads. It do
 
 ## Selector compliance
 
-NWSAPI implements the [listed selector forms](CSS-supported-selectors), including Selectors Level 4 features. This is not a claim of complete Selectors Level 4 conformance. The selected WPT suite now passes all 5,286 subtests across 54 upstream and 17 local pages, with an empty expectations file, in both normal and minified builds. This is a selected manifest, not complete specification coverage.
+NWSAPI implements the [listed selector forms](CSS-supported-selectors), including Selectors Level 4 features. This is not a claim of complete Selectors Level 4 conformance. The selected WPT suite now passes all 5,418 subtests across 73 upstream and 18 local pages, with an empty expectations file, in both normal and minified builds. This is a selected manifest, not complete specification coverage.
 
 HTML, XML, SVG, case handling, escapes, scoped queries, mutations, and legacy hosts have regression coverage. Browser-owned states require a host capable of exposing them. For example, accepting `:modal` or `:stalled` does not create that state in a headless DOM. `:focus-visible` currently uses the observable focus fallback rather than reproducing browser keyboard-modality heuristics.
 
@@ -56,3 +56,5 @@ pnpm run check
 ```
 
 See [test setup and known failures](https://github.com/dperini/nwsapi/blob/master/docs/upstream.md). The selected WPT expectations file is empty; passing this suite is not a blanket standards-compliance claim. Unit tests have a 10,000 ms wall-clock budget, integration tests 60,000 ms, and WPT 600,000 ms.
+
+All four aggregate coverage metrics exceed 95%, with a separate 100% assertion for the CLI executable. The expanded HTML selector tests cover form states and directionality; regressions also cover static NodeList behavior, compiler extensions, and legacy hosts. See [test budgets and coverage](https://github.com/dperini/nwsapi/blob/master/docs/testing.md).
